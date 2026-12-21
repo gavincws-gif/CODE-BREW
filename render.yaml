@@ -1,0 +1,24 @@
+# CODE BREW: production server with persistent order storage.
+# Review Render's monthly charges before approving the first sync.
+services:
+  - type: web
+    name: code-brew
+    runtime: python
+    plan: starter
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 4 -b 0.0.0.0:$PORT server:app
+    healthCheckPath: /api/bootstrap
+    envVars:
+      - key: CODEBREW_DATABASE_PATH
+        value: /var/data/codebrew.json
+      - key: CODEBREW_NOTIFICATION_EMAIL
+        value: Gavincws@gmail.com
+      - key: CODEBREW_SESSION_SECRET
+        generateValue: true
+      - key: CODEBREW_ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: code-brew-data
+      mountPath: /var/data
+      sizeGB: 1
