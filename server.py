@@ -22,15 +22,7 @@ def week():
  d=today()
  return d-dt.timedelta(days=d.weekday())
 def seed():
- menu=[
- ("CODE RED","Signature drinks","drink","Raspberry-vanilla espresso latte. A sweet emergency pick-me-up.",5.75,"#b36a59"),
- ("STAT","Signature drinks","drink","Bold double espresso with silky milk.",5.25,"#896043"),
- ("TRAUMA","Signature drinks","drink","Dark chocolate mocha with rich espresso.",5.95,"#60402e"),
- ("VITAL SIGNS","Coffee classics","drink","Classic vanilla latte.",5.00,"#ae896a"),
- ("NIGHT SHIFT","Coffee classics","drink","Slow-steeped cold brew.",4.75,"#554236"),
- ("FIRST RESPONSE","Coffee classics","drink","Caramel espresso latte with sea salt.",5.50,"#a57650"),
- ("SHIFT SNACK","Snacks","snack","Prepackaged pastry. Selection varies.",3.25,"#cba17b"),
- ("ON-THE-GO BAR","Snacks","snack","Sealed snack bar.",2.50,"#ad9272")]
+ menu=[]
  return dict(menu=[dict(zip(("name","category","type","description","price","color"),r),id=i+1,active=1,sold_out=0) for i,r in enumerate(menu)],
   stops=[],offers=[dict(id=1,title="STUDENT FUEL",description="Discounts at selected student stops; show student ID.",code="",percent=0,eligibility="student",active=1,stop_id=None),dict(id=2,title="SHIFT PERKS",description="Healthcare appreciation offers coming soon.",code="",percent=0,eligibility="healthcare",active=1,stop_id=None)],
   orders=[],bookings=[],suggestions=[],prospects=[],settings=dict(ordering_paused=True,prep_minutes=10),outbox=[])
